@@ -1,0 +1,56 @@
+/* Full-screen home hero with a responsive three-arm galaxy. */
+.home-reference-layout { width: 100%; margin: 0; padding: 0 0 88px; }
+.site-header.is-home-hero { position: absolute; z-index: 10; top: 0; left: 50%; width: min(calc(100% - 56px), 1420px); background: transparent; border-color: transparent; box-shadow: none; transform: translateX(-50%); }
+.home-reference-layout .galaxy-hero {
+  position: relative;
+  width: 100vw;
+  max-width: 100vw;
+  height: min(100svh, 1100px);
+  min-height: min(100svh, 560px);
+  margin: 0 0 0 calc(50% - 50vw);
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  box-shadow: none;
+}
+.home-reference-layout .galaxy-hero::after { z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 34%, rgba(1,3,7,.14) 62%, rgba(1,3,7,.52) 84%, rgba(0,0,0,.82) 100%); }
+.home-reference-layout .galaxy-hero > .galaxy-canvas { position: absolute !important; z-index: 0; inset: 0 !important; width: 100% !important; height: 100% !important; overflow: hidden; background: transparent; }
+.galaxy-hero .galaxy-canvas canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.galaxy-webgl-fallback { position: absolute; inset: 0; background: radial-gradient(circle at 8% 24%, rgba(211,231,255,.72) 0 1px, transparent 2px), radial-gradient(circle at 18% 76%, rgba(141,191,244,.64) 0 1px, transparent 2px), radial-gradient(circle at 80% 22%, rgba(220,237,255,.7) 0 1px, transparent 2px), radial-gradient(circle at 91% 67%, rgba(255,207,165,.56) 0 1px, transparent 2px), radial-gradient(circle at 50% 50%, #f7fbff 0 1.2%, rgba(181,221,255,.7) 2.5%, rgba(69,133,204,.18) 10%, transparent 24%), conic-gradient(from 15deg at 50% 50%, transparent, rgba(153,199,243,.24), transparent 65deg, rgba(255,198,148,.2), transparent 145deg, rgba(153,199,243,.23), transparent 240deg, rgba(255,198,148,.16), transparent); filter: blur(1px); }
+.galaxy-vignette { position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.38), transparent 23%, transparent 77%, rgba(0,0,0,.42)), linear-gradient(90deg, rgba(0,0,0,.48), transparent 18%, transparent 82%, rgba(0,0,0,.48)); }
+.galaxy-side-heading { position: absolute; z-index: 5; inset: 0; display: flex; align-items: center; justify-content: space-between; margin: 0; padding-inline: clamp(22px, 5vw, 92px); color: rgba(246,249,255,.94); font-size: clamp(1.8rem, 4.2vw, 5rem); font-weight: 400; letter-spacing: -.055em; line-height: 1; pointer-events: none; }
+.galaxy-side-heading span { max-width: 32vw; white-space: nowrap; text-shadow: 0 2px 24px rgba(0,0,0,.78), 0 0 12px rgba(162,205,255,.12); }
+.galaxy-profiles { position: absolute; z-index: 4; inset: 0; pointer-events: none; }
+.galaxy-profile { position: absolute; top: 50%; left: 50%; display: grid; justify-items: center; gap: 7px; width: 66px; color: rgba(238,246,255,.94); text-decoration: none; pointer-events: auto; transform: translate3d(var(--profile-x,0px),var(--profile-y,0px),0) translate(-50%,-50%) scale(var(--profile-scale,1)); transform-origin: center; will-change: transform; }
+.galaxy-profile-photo { width: 50px; height: 50px; display: grid; place-items: center; border: 1px solid rgba(227,240,255,.76); border-radius: 50%; background: rgba(4,8,14,.9); box-shadow: 0 0 0 4px rgba(197,222,255,.08), 0 5px 22px rgba(0,0,0,.68), 0 0 24px rgba(160,204,255,.27); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.galaxy-profile-photo img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+.galaxy-profile-name { max-width: 120px; overflow: hidden; padding: .28rem .5rem; border: 1px solid rgba(222,237,255,.14); border-radius: 999px; background: rgba(3,7,12,.84); font-size: .7rem; text-overflow: ellipsis; white-space: nowrap; opacity: 0; transform: translateY(-3px); transition: opacity .2s ease, transform .2s ease; backdrop-filter: blur(10px); }
+.galaxy-profile:hover .galaxy-profile-photo, .galaxy-profile:focus-visible .galaxy-profile-photo { transform: scale(1.12); border-color: #fff; box-shadow: 0 0 0 6px rgba(193,220,255,.15), 0 0 32px rgba(173,216,255,.6); }
+.galaxy-profile:hover .galaxy-profile-name, .galaxy-profile:focus-visible .galaxy-profile-name { opacity: 1; transform: translateY(0); }
+.galaxy-profile:focus-visible { outline: none; }
+.galaxy-profile:focus-visible .galaxy-profile-photo { outline: 2px solid #e7f4ff; outline-offset: 5px; }
+.home-reference-layout > .featured-section, .home-reference-layout > .portrait-gallery, .home-reference-layout > .community-cta { width: min(calc(100% - 56px), var(--page-width)); margin-inline: auto; }
+.home-reference-layout > .featured-section { margin-top: 66px; }
+.home-reference-layout > .portrait-gallery { margin-top: 88px; }
+.home-reference-layout > .community-cta { margin-top: 100px; }
+@media (max-width: 850px) {
+  .galaxy-profile { width: 60px; }
+  .galaxy-profile-photo { width: 46px; height: 46px; }
+  .galaxy-profile-photo img { width: 38px; height: 38px; }
+  .home-reference-layout > .featured-section, .home-reference-layout > .portrait-gallery, .home-reference-layout > .community-cta { width: min(calc(100% - 40px), var(--page-width)); }
+}
+@media (max-width: 600px) {
+  .home-reference-layout { padding-bottom: 56px; }
+  .site-header.is-home-hero { width: calc(100% - 28px); }
+  .galaxy-side-heading { padding-inline: 15px; font-size: clamp(1rem,4.7vw,1.5rem); letter-spacing: -.045em; }
+  .galaxy-side-heading span { max-width: 46vw; }
+  .galaxy-profile { width: 54px; gap: 5px; }
+  .galaxy-profile-photo { width: 42px; height: 42px; }
+  .galaxy-profile-photo img { width: 35px; height: 35px; }
+  .galaxy-profile-name { max-width: 86px; font-size: .58rem; }
+  .home-reference-layout > .featured-section, .home-reference-layout > .portrait-gallery, .home-reference-layout > .community-cta { width: min(calc(100% - 32px), var(--page-width)); }
+}
+@media (prefers-reduced-motion: reduce) { .galaxy-profile-photo, .galaxy-profile-name { transition: none; } }
