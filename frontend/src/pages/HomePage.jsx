@@ -146,3 +146,93 @@ function PortraitCarousel({ portraits, loading }) {
     </section>
   );
 }
+
+
+
+
+
+
+
+  return (
+    <div className="home-view home-reference-layout">
+      <Suspense fallback={<GalaxyHeroFallback />}>
+        <GalaxyHero portraits={portraits} />
+      </Suspense>
+
+      <Reveal as="section" className="featured-section reference-featured">
+        <div className="section-intro">
+          <div>
+            <p className="eyebrow">A few familiar faces</p>
+            <h2>
+              Meet our <span className="serif-accent">developers.</span>
+            </h2>
+          </div>
+          <Link className="text-link" to="/search">
+            View everyone <Icon name="arrow" />
+          </Link>
+        </div>
+        {error && <Feedback error={error} />}
+        {loading ? (
+          <div
+            className="featured-grid"
+            aria-label="Loading featured developers"
+          >
+            {[0, 1, 2].map((item) => (
+              <div key={item} className="featured-card skeleton-card">
+                <span className="skeleton-orb" />
+                <span className="skeleton-line" />
+                <span className="skeleton-line short" />
+              </div>
+            ))}
+          </div>
+        ) : users.length ? (
+          <div className="featured-grid">
+            {users.map((user, index) => (
+              <Reveal
+                as="div"
+                className="featured-card-frame"
+                key={user.id}
+                delay={index * 0.07}
+              >
+                <FeaturedCard user={user} />
+              </Reveal>
+            ))}
+          </div>
+        ) : (
+          !error && (
+            <div className="featured-empty surface-card">
+              <p className="eyebrow">The first chapter</p>
+              <h3>Your people are on their way.</h3>
+              <p>Developer profiles will appear here as the community grows.</p>
+              <Link className="text-link" to="/search">
+                Explore the directory <Icon name="arrow" />
+              </Link>
+            </div>
+          )
+        )}
+      </Reveal>
+
+      <PortraitCarousel portraits={portraits} loading={portraitLoading} />
+
+      <Reveal as="section" className="community-cta surface-card">
+        <div className="contact-invite">
+          <p className="eyebrow">Have a project in mind?</p>
+          <p>Tell us what you are building and who you hope to meet.</p>
+          <Link className="text-link" to="/contact">
+            Contact us <Icon name="arrow" />
+          </Link>
+        </div>
+        <div className="join-invite">
+          <p className="eyebrow">Let's start</p>
+          <h2>
+            Join the
+            <br />
+            <span className="serif-accent">community.</span>
+          </h2>
+          <Link className="button-primary" to="/signup">
+            Create your profile <Icon name="arrow" />
+          </Link>
+        </div>
+      </Reveal>
+    </div>
+  );
